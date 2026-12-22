@@ -1822,3 +1822,1582 @@ Source Text is animated: converting would move the text at its other keys.	Ис�
 Some layers stay paragraph text: their Source Text is animated.	Часть слоёв останется абзацным текстом: их исходный текст анимирован.
 Show Text Panels	Показать панели текста
 Position keyframe	Ключевой кадр положения
+# Параметры эффектов и их варианты
+3D Channel	3D-канал
+Z-Depth	Глубина Z
+Object ID	ID объекта
+Surface Normals	Нормали поверхности
+Coverage	Покрытие
+Material ID	ID материала
+Clamp Output	Ограничить результат
+Invert Depth Map	Инвертировать карту глубины
+Anti-alias	Сглаживание
+Selection	Выбор
+Matte	Каше
+Matte Only	Только каше
+Matte Only In Alpha	Только каше в альфе
+Focal Plane	Плоскость фокуса
+Maximum Radius	Наибольший радиус
+Focal Plane Thickness	Толщина плоскости фокуса
+Focal Bias	Смещение фокуса
+UnMult	Убрать чёрный фон
+Fog Color	Цвет тумана
+Fog Start Depth	Начало тумана
+Fog End Depth	Конец тумана
+Fog Opacity	Непрозрачность тумана
+Scattering Density	Плотность рассеяния
+Foggy Background	Туман на фоне
+Layer Contribution	Вклад слоя
+Aux. Channel	Доп. канал
+ID Selection	Выбор ID
+Use Coverage	Учитывать покрытие
+Channel Type	Тип канала
+Luma Matte	Каше по яркости
+Alpha Matte	Каше по альфе
+Swap Channels	Поменять каналы
+Bass	Низкие
+Treble	Высокие
+Ratio (x:1)	Степень сжатия (x:1)
+Knee (dB)	Перегиб (дБ)
+Auto Release	Авто-спад
+Makeup Gain (dB)	Компенсация (дБ)
+Output Limit (dB)	Предел выхода (дБ)
+Delay Time (milliseconds)	Время задержки (мс)
+Delay Amount	Сила задержки
+Feedback	Обратная связь
+Soft Clip	Мягкое отсечение
+Hard Clip	Жёсткое отсечение
+Saturation 1	Насыщенность 1
+Saturation 2	Насыщенность 2
+Drive	Перегруз
+Mix	Смешивание
+Volume	Громкость
+Resolution (bit)	Разрядность (бит)
+Downsample (x)	Понижение частоты (x)
+Voice Separation Time (ms)	Разнос голосов (мс)
+Voices	Голоса
+Voice Phase Change	Сдвиг фазы голосов
+Stereo Voices	Голоса в стерео
+Hold (ms)	Удержание (мс)
+Filter Options	Тип фильтра
+High Pass	Высокие частоты
+Low Pass	Низкие частоты
+Cutoff Frequency	Частота среза
+Modulation Type	Тип модуляции
+Sine	Синус
+Triangle	Треугольник
+Amplitude Modulation	Модуляция амплитуды
+Band 1 Enabled	Полоса 1: включена
+Band 1 Frequency	Полоса 1: частота
+Band 1 Bandwidth	Полоса 1: ширина
+Band 1 Boost/Cut	Полоса 1: усиление
+Band 2 Enabled	Полоса 2: включена
+Band 2 Frequency	Полоса 2: частота
+Band 2 Bandwidth	Полоса 2: ширина
+Band 2 Boost/Cut	Полоса 2: усиление
+Band 3 Enabled	Полоса 3: включена
+Band 3 Frequency	Полоса 3: частота
+Band 3 Bandwidth	Полоса 3: ширина
+Band 3 Boost/Cut	Полоса 3: усиление
+Reverb Time (milliseconds)	Время реверберации (мс)
+Diffusion	Диффузия
+Left Level	Уровень слева
+Right Level	Уровень справа
+Left Pan	Панорама слева
+Right Pan	Панорама справа
+Saw	Пила
+Square	Квадрат
+White Noise	Белый шум
+Frequency 1	Частота 1
+Frequency 2	Частота 2
+Frequency 3	Частота 3
+Frequency 4	Частота 4
+Frequency 5	Частота 5
+Pentagon	Пятиугольник
+Hexagon	Шестиугольник
+Heptagon	Семиугольник
+Octagon	Восьмиугольник
+Nonagon	Девятиугольник
+Decagon	Десятиугольник
+Circle	Круг
+Aspect Ratio	Пропорции
+Diffraction Fringe	Дифракционная кайма
+Placement	Размещение
+Blur Focal Distance	Расстояние фокуса
+Invert Blur Map	Инвертировать карту размытия
+Use Linear Working Space	Линейное рабочее пространство
+High Quality (slower)	Высокое качество (медленнее)
+Standard	Обычное
+Red Blurriness	Красный: размытие
+Green Blurriness	Зелёный: размытие
+Blue Blurriness	Синий: размытие
+Alpha Blurriness	Альфа: размытие
+Horizontal and Vertical	По горизонтали и вертикали
+Blur Layer	Слой размытия
+Maximum Blur	Наибольшее размытие
+Stretch Map to Fit	Растянуть карту
+Invert Blur	Инвертировать размытие
+Blend	Смешивание
+Add	Сложение
+Screen	Экран
+Lighten	Замена светлым
+Blur Length	Длина размытия
+Spin	Вращение
+Antialiasing (Best Quality)	Сглаживание (лучшее качество)
+Low	Низкое
+High	Высокое
+Normal	Обычный
+Edge Only	Только край
+Overlay Edge	Край поверх
+Straight Zoom	Прямой наезд
+Fading Zoom	Затухающий наезд
+Centered	По центру
+Rotate	Повернуть
+Natural	Естественный
+Perpendicular	Перпендикулярно
+Direction Center	Направление от центра
+Angle Offset	Сдвиг угла
+Ridge Smoothness	Сглаживание гребней
+Vector Map	Карта векторов
+Map Softness	Мягкость карты
+Subtract	Вычитание
+Difference	Разница
+Min	Мин.
+Max	Макс.
+Multiply	Умножение
+Red Value	Красный: значение
+Green Value	Зелёный: значение
+Blue Value	Синий: значение
+Blend With Layer	Смешать со слоем
+Crossfade	Плавный переход
+Color Only	Только цвет
+Tint Only	Только оттенок
+Darken Only	Только затемнение
+Lighten Only	Только осветление
+Stretch to Fit	Растянуть
+Input Channel	Входной канал
+Gray	Серый
+Invert Input	Инвертировать вход
+Second Layer	Второй слой
+Second Layer Channel	Канал второго слоя
+Second Layer Opacity	Непрозрачность второго слоя
+Invert Second Layer	Инвертировать второй слой
+Stretch Second Layer to Fit	Растянуть второй слой
+Darken	Замена тёмным
+Color Burn	Затемнение основы
+Linear Burn	Линейный затемнитель
+Color Dodge	Осветление основы
+Linear Dodge	Линейный осветлитель
+Soft Light	Мягкий свет
+Hard Light	Жёсткий свет
+Linear Light	Линейный свет
+Vivid Light	Яркий свет
+Pin Light	Точечный свет
+Hard Mix	Жёсткое смешение
+Exclusion	Исключение
+Luminosity	Свечение
+Preserve Transparency	Сохранять прозрачность
+Use 2nd Layer	Использовать 2-й слой
+Red Only	Только красный
+Green Only	Только зелёный
+Blue Only	Только синий
+Alpha Only	Только альфа
+Grayscale	Оттенки серого
+Solid Alpha	Сплошная альфа
+Second Source Layer	Второй исходный слой
+Minimum	Минимум
+Maximum	Максимум
+Operate On Channels	Действовать на каналы
+Overflow Behavior	При переполнении
+Wrap	Перенос через край
+Stretch Second Source to Fit	Растянуть второй источник
+Operation	Операция
+Alpha and Color	Альфа и цвет
+Horizontal & Vertical	По горизонтали и вертикали
+Just Horizontal	Только по горизонтали
+Just Vertical	Только по вертикали
+Don't Shrink Edges	Не сжимать края
+Clip HDR Values	Обрезать значения HDR
+Source Layer 1	Исходный слой 1
+Set Red To Source 1's	Красный: из источника 1
+Source Layer 2	Исходный слой 2
+Set Green To Source 2's	Зелёный: из источника 2
+Source Layer 3	Исходный слой 3
+Set Blue To Source 3's	Синий: из источника 3
+Source Layer 4	Исходный слой 4
+Set Alpha To Source 4's	Альфа: из источника 4
+Stretch Layers to Fit	Растянуть слои
+Take Matte From Layer	Взять каше из слоя
+Use For Matte	Использовать для каше
+Invert Matte	Инвертировать каше
+Stretch Matte to Fit	Растянуть каше
+Composite Matte with Original	Наложить каше на исходное
+Premultiply Matte Layer	Умножить слой каше на альфу
+Take Alpha From	Альфа: взять из
+Full On	Полностью вкл.
+Full Off	Полностью выкл.
+Half On	Наполовину
+Take Red From	Красный: взять из
+Take Green From	Зелёный: взять из
+Take Blue From	Синий: взять из
+Source Opacity	Непрозрачность источника
+Top Layer	Верхний слой
+In Front	Спереди
+In Back	Сзади
+RGB Only	Только RGB
+Black Clip	Отсечение чёрного
+White Clip	Отсечение белого
+Snap Neutral Midtones	Нейтральные средние тона
+Reds	Красные
+Yellows	Жёлтые
+Greens	Зелёные
+Cyans	Голубые
+Blues	Синие
+Magentas	Пурпурные
+Tint	Оттенок
+Use Legacy	Прежний алгоритм
+Broadcast Locale	Стандарт вещания
+How To Make Color Safe	Как сделать цвет допустимым
+Reduce Luminance	Уменьшить яркость
+Reduce Saturation	Уменьшить насыщенность
+Key Out Unsafe	Убрать недопустимые
+Key Out Safe	Убрать допустимые
+Maximum Signal Amplitude (IRE)	Предел сигнала (IRE)
+Corrected Layer	Исправленный слой
+Color Correction Mask	Маска цветокоррекции
+Hue Transform	Сдвиг тона
+Lightness Transform	Изменение яркости
+Saturation Transform	Изменение насыщенности
+Color To Change	Заменяемый цвет
+Using RGB	По RGB
+Using Hue	По тону
+Using Chroma	По цветности
+Invert Color Correction Mask	Инвертировать маску коррекции
+Change	Изменить
+Hue & Lightness	Тон и яркость
+Hue & Saturation	Тон и насыщенность
+Hue, Lightness & Saturation	Тон, яркость и насыщенность
+Change By	Способ замены
+Setting To Color	Замена цвета
+Transforming To Color	Сдвиг к цвету
+View Correction Matte	Показать маску коррекции
+Red-Red	Красный: красный
+Red-Green	Красный: зелёный
+Red-Blue	Красный: синий
+Red-Const	Красный: константа
+Green-Red	Зелёный: красный
+Green-Green	Зелёный: зелёный
+Green-Blue	Зелёный: синий
+Green-Const	Зелёный: константа
+Blue-Red	Синий: красный
+Blue-Green	Синий: зелёный
+Blue-Blue	Синий: синий
+Blue-Const	Синий: константа
+Monochrome	Монохром
+Red Phase	Красный: фаза
+Green Phase	Зелёный: фаза
+Blue Phase	Синий: фаза
+High Dynamic Range	Высокий динамический диапазон
+Input LUT	Входной LUT
+Input LUT File	Файл входного LUT
+Temperature	Температура
+Exposure	Экспозиция
+Whites	Белые
+Blacks	Чёрные
+HDR White	Белый HDR
+HDR Specular	Блики HDR
+Look	Стиль
+Look File	Файл стиля
+Faded Film	Выцветшая плёнка
+Sharpen	Резкость
+Vibrance	Сочность
+Shadow Tint	Оттенок теней
+Highlight Tint	Оттенок светов
+Tint Balance	Баланс оттенка
+RGB Curve Shadows	Кривая RGB: тени
+RGB Curve Midtones	Кривая RGB: средние тона
+RGB Curve Highlights	Кривая RGB: света
+Red Curve Shadows	Кривая красного: тени
+Red Curve Midtones	Кривая красного: средние тона
+Red Curve Highlights	Кривая красного: света
+Green Curve Shadows	Кривая зелёного: тени
+Green Curve Midtones	Кривая зелёного: средние тона
+Green Curve Highlights	Кривая зелёного: света
+Blue Curve Shadows	Кривая синего: тени
+Blue Curve Midtones	Кривая синего: средние тона
+Blue Curve Highlights	Кривая синего: света
+RGB Curve	Кривая RGB
+Red Curve	Кривая красного
+Green Curve	Кривая зелёного
+Blue Curve	Кривая синего
+Hue vs Sat	Тон и насыщенность
+Hue vs Hue	Тон и тон
+Hue vs Luma	Тон и яркость
+Luma vs Sat	Яркость и насыщенность
+Sat vs Sat	Насыщенность и насыщенность
+Hue Center	Тон: центр
+Hue Range	Тон: диапазон
+Hue Softness	Тон: мягкость
+Saturation Low	Насыщенность: от
+Saturation High	Насыщенность: до
+Saturation Softness	Насыщенность: мягкость
+Lightness Low	Яркость: от
+Lightness High	Яркость: до
+Lightness Softness	Яркость: мягкость
+Show Mask	Показать маску
+Mask Style	Вид маски
+Invert Mask	Инвертировать маску
+Denoise	Шумоподавление
+Correction	Коррекция
+Midpoint	Середина
+Sample	Проба
+Average	Среднее
+Median	Медиана
+Stencil Original Alpha	Обрезать по исходной альфе
+Darks	Тёмные
+Final Output	Итог
+Reference Frame (s)	Опорный кадр (с)
+Stabilize	Стабилизация
+Mid Point	Середина
+Sample Size	Размер пробы
+Get Phase From	Фаза из
+Value	Значение
+Add Phase	Добавить фазу
+Add Phase From	Взять фазу из
+Add Mode	Режим добавления
+Clamp	Ограничение
+Phase Shift	Сдвиг фазы
+Use Preset Palette	Готовая палитра
+Fire	Огонь
+Ice	Лёд
+Output Cycle	Выходной цикл
+Cycle Repetitions	Повторы цикла
+Interpolate Palette	Плавная палитра
+Modify	Изменять
+Modify Alpha	Изменять альфу
+Change Empty Pixels	Менять пустые пиксели
+Matching Color	Подбираемый цвет
+Matching Mode	Режим подбора
+Mask Layer	Слой маски
+Masking Mode	Режим маски
+Composite Over Layer	Наложить на слой
+Top Left	Слева сверху
+Top Right	Справа сверху
+Bottom Left	Слева снизу
+Bottom Right	Справа снизу
+Absolute Value	Абсолютное значение
+Equalize	Выравнивание
+Amount to Equalize	Сила выравнивания
+Channels	Каналы
+Master	Общий
+Individual Channels	Отдельные каналы
+Gamma Correction	Гамма-коррекция
+Bypass Linear Light Conversion	Без преобразования в линейный свет
+Black Stretch	Растяжка чёрного
+Red Gamma	Красный: гамма
+Red Pedestal	Красный: подъём
+Red Gain	Красный: усиление
+Green Gamma	Зелёный: гамма
+Green Pedestal	Зелёный: подъём
+Green Gain	Зелёный: усиление
+Blue Gamma	Синий: гамма
+Blue Pedestal	Синий: подъём
+Blue Gain	Синий: усиление
+Channel Control	Управление каналом
+Red Hue	Красный: тон
+Red Saturation	Красный: насыщенность
+Red Lightness	Красный: яркость
+Red Range Start	Красный: начало диапазона
+Red Range End	Красный: конец диапазона
+Red Start Falloff	Красный: спад в начале
+Red End Falloff	Красный: спад в конце
+Yellow Hue	Жёлтый: тон
+Yellow Saturation	Жёлтый: насыщенность
+Yellow Lightness	Жёлтый: яркость
+Yellow Range Start	Жёлтый: начало диапазона
+Yellow Range End	Жёлтый: конец диапазона
+Yellow Start Falloff	Жёлтый: спад в начале
+Yellow End Falloff	Жёлтый: спад в конце
+Green Hue	Зелёный: тон
+Green Saturation	Зелёный: насыщенность
+Green Lightness	Зелёный: яркость
+Green Range Start	Зелёный: начало диапазона
+Green Range End	Зелёный: конец диапазона
+Green Start Falloff	Зелёный: спад в начале
+Green End Falloff	Зелёный: спад в конце
+Cyan Hue	Голубой: тон
+Cyan Saturation	Голубой: насыщенность
+Cyan Lightness	Голубой: яркость
+Cyan Range Start	Голубой: начало диапазона
+Cyan Range End	Голубой: конец диапазона
+Cyan Start Falloff	Голубой: спад в начале
+Cyan End Falloff	Голубой: спад в конце
+Blue Hue	Синий: тон
+Blue Saturation	Синий: насыщенность
+Blue Lightness	Синий: яркость
+Blue Range Start	Синий: начало диапазона
+Blue Range End	Синий: конец диапазона
+Blue Start Falloff	Синий: спад в начале
+Blue End Falloff	Синий: спад в конце
+Magenta Hue	Пурпурный: тон
+Magenta Saturation	Пурпурный: насыщенность
+Magenta Lightness	Пурпурный: яркость
+Magenta Range Start	Пурпурный: начало диапазона
+Magenta Range End	Пурпурный: конец диапазона
+Magenta Start Falloff	Пурпурный: спад в начале
+Magenta End Falloff	Пурпурный: спад в конце
+Amount to Decolor	Сила обесцвечивания
+Color To Leave	Оставить цвет
+On	Вкл.
+Don't Clip	Не обрезать
+Red Input Black	Красный: вход: чёрный
+Red Input White	Красный: вход: белый
+Red Output Black	Красный: выход: чёрный
+Red Output White	Красный: выход: белый
+Red Clip To Output Black	Красный: обрезать до чёрного на выходе
+Red Clip To Output White	Красный: обрезать до белого на выходе
+Green Input Black	Зелёный: вход: чёрный
+Green Input White	Зелёный: вход: белый
+Green Output Black	Зелёный: выход: чёрный
+Green Output White	Зелёный: выход: белый
+Green Clip To Output Black	Зелёный: обрезать до чёрного на выходе
+Green Clip To Output White	Зелёный: обрезать до белого на выходе
+Blue Input Black	Синий: вход: чёрный
+Blue Input White	Синий: вход: белый
+Blue Output Black	Синий: выход: чёрный
+Blue Output White	Синий: выход: белый
+Blue Clip To Output Black	Синий: обрезать до чёрного на выходе
+Blue Clip To Output White	Синий: обрезать до белого на выходе
+Alpha Input Black	Альфа: вход: чёрный
+Alpha Input White	Альфа: вход: белый
+Alpha Gamma	Альфа: гамма
+Alpha Output Black	Альфа: выход: чёрный
+Alpha Output White	Альфа: выход: белый
+Alpha Clip To Output Black	Альфа: обрезать до чёрного на выходе
+Alpha Clip To Output White	Альфа: обрезать до белого на выходе
+Tones	Тона
+Darktones	Тёмные тона
+CCC ID	ID в CCC
+Slope Red	Наклон: красный
+Slope Green	Наклон: зелёный
+Slope Blue	Наклон: синий
+Offset Red	Сдвиг: красный
+Offset Green	Сдвиг: зелёный
+Offset Blue	Сдвиг: синий
+Power Red	Степень: красный
+Power Green	Степень: зелёный
+Power Blue	Степень: синий
+Destination	Назначение
+Input Color Space	Входное цветовое пространство
+Display Device	Экран
+View Transform	Преобразование вида
+Nearest	Ближайший
+Linear	Линейный
+Best	Наилучший
+Warm	Тёплый
+Cool	Холодный
+Looks	Стили
+Apply Phase Map To Alpha	Применить карту фазы к альфе
+Map	Карта
+Filter	Фильтр
+Orange	Оранжевый
+Yellow	Жёлтый
+Cyan	Голубой
+Violet	Фиолетовый
+Magenta	Пурпурный
+Sepia	Сепия
+Underwater	Под водой
+Relative	Относительный
+Absolute	Абсолютный
+Neutrals	Нейтральные
+Reds Cyan	Красные: голубой
+Reds Magenta	Красные: пурпурный
+Reds Yellow	Красные: жёлтый
+Reds Black	Красные: чёрный
+Yellows Cyan	Жёлтые: голубой
+Yellows Magenta	Жёлтые: пурпурный
+Yellows Yellow	Жёлтые: жёлтый
+Yellows Black	Жёлтые: чёрный
+Greens Cyan	Зелёные: голубой
+Greens Magenta	Зелёные: пурпурный
+Greens Yellow	Зелёные: жёлтый
+Greens Black	Зелёные: чёрный
+Cyans Cyan	Голубые: голубой
+Cyans Magenta	Голубые: пурпурный
+Cyans Yellow	Голубые: жёлтый
+Cyans Black	Голубые: чёрный
+Blues Cyan	Синие: голубой
+Blues Magenta	Синие: пурпурный
+Blues Yellow	Синие: жёлтый
+Blues Black	Синие: чёрный
+Magentas Cyan	Пурпурные: голубой
+Magentas Magenta	Пурпурные: пурпурный
+Magentas Yellow	Пурпурные: жёлтый
+Magentas Black	Пурпурные: чёрный
+Whites Cyan	Белые: голубой
+Whites Magenta	Белые: пурпурный
+Whites Yellow	Белые: жёлтый
+Whites Black	Белые: чёрный
+Neutrals Cyan	Нейтральные: голубой
+Neutrals Magenta	Нейтральные: пурпурный
+Neutrals Yellow	Нейтральные: жёлтый
+Neutrals Black	Нейтральные: чёрный
+Blacks Cyan	Чёрные: голубой
+Blacks Magenta	Чёрные: пурпурный
+Blacks Yellow	Чёрные: жёлтый
+Blacks Black	Чёрные: чёрный
+Auto Amounts	Автоподбор
+Shadow Amount	Сила теней
+Highlight Amount	Сила светов
+Shadow Tonal Width	Диапазон теней
+Shadow Radius	Радиус теней
+Highlight Tonal Width	Диапазон светов
+Highlight Radius	Радиус светов
+Color Correction	Цветокоррекция
+Midtone Contrast	Контраст средних тонов
+Clip Level	Уровень отсечения
+Clip Method	Способ отсечения
+Compression before Clipping	Сжатие перед отсечением
+Gamut Warning	Предупреждение об охвате
+Gamut Warning Color	Цвет предупреждения
+Horizontal Radius	Радиус по горизонтали
+Vertical Radius	Радиус по вертикали
+Bulge Center	Центр вздутия
+Bulge Height	Высота вздутия
+Taper Radius	Радиус спада
+Antialiasing (Best Qual Only)	Сглаживание (лучшее качество)
+Pin All Edges	Закрепить края
+Upper Left	Слева сверху
+Upper Right	Справа сверху
+Lower Left	Слева снизу
+Lower Right	Справа снизу
+Reduce Noise	Уменьшить шум
+Bilinear	Билинейный
+Bicubic	Бикубический
+Reach	Охват
+Tip Type	Тип кончика
+Rounded	Скруглённый
+Flat	Плоский
+Displacement Map Layer	Слой карты смещения
+Displacement Map Layer Source	Источник карты смещения
+Use For Horizontal Displacement	Для смещения по горизонтали
+Max Horizontal Displacement	Смещение по горизонтали
+Use For Vertical Displacement	Для смещения по вертикали
+Max Vertical Displacement	Смещение по вертикали
+Displacement Map Behavior	Размещение карты
+Center Map	Карта по центру
+Tile Map	Карта плиткой
+Wrap Pixels Around	Переносить пиксели через край
+Expand Output	Расширить область
+Finer Controls	Точная настройка
+Medium	Среднее
+Split 1	Разделение 1
+Split 2	Разделение 2
+Sharp	Резкий
+Adjust To Distance	Подстроить под расстояние
+Base	База
+Convergence	Сведение
+Warp	Деформация
+Turbulence	Турбулентность
+Twirl Clockwise	Закрутить по часовой
+Twirl Counterclockwise	Закрутить против часовой
+Pucker	Сморщивание
+Bloat	Вздутие
+Shift Pixels	Сдвиг пикселей
+Reflection	Отражение
+Clone	Клон
+Reconstruction	Восстановление
+Displace	Смещение
+Small	Малый
+Large	Большой
+Magnification	Увеличение
+Link	Связь
+Scaling	Масштабирование
+Soft	Мягкий
+Reflection Center	Центр отражения
+Reflection Angle	Угол отражения
+Shift Center To	Перенести центр в
+Field Of View (FOV)	Поле зрения
+Reverse Lens Distortion	Обратная дисторсия
+FOV Orientation	Направление поля зрения
+Diagonal	По диагонали
+View Center	Центр вида
+Optimal Pixels (Invalidates Resize)	Оптимальные пиксели
+Resize	Изменить размер
+Unlimited	Без предела
+Cut Away	Срезать
+Using	С помощью
+Distant Light	Удалённый свет
+Point Light	Точечный свет
+Controls	Управление
+Top Left Corner	Левый верхний угол
+Top Right Corner	Правый верхний угол
+Bottom Left Corner	Левый нижний угол
+Bottom Right Corner	Правый нижний угол
+Fold Position	Положение сгиба
+Fold Direction	Направление сгиба
+Fold Radius	Радиус сгиба
+Back Page	Оборот страницы
+Back Opacity	Непрозрачность оборота
+Paper Color	Цвет бумаги
+Perspective	Перспектива
+Unstretch	Без растяжения
+Rect to Polar	Прямоугольные в полярные
+Polar to Rect	Полярные в прямоугольные
+Mask 1	Маска 1
+Mask 2	Маска 2
+Mask 3	Маска 3
+Mask 4	Маска 4
+Mask 5	Маска 5
+Mask 6	Маска 6
+Mask 7	Маска 7
+Mask 8	Маска 8
+Center of Ripple	Центр ряби
+Ripple Phase	Фаза ряби
+Detailed Analysis	Подробный анализ
+Pixel Motion Detail	Детали движения пикселей
+Stretching	Растяжение
+Floor	Пол
+Set Color	Задать цвет
+Mask Offset	Сдвиг маски
+Mask Rotation	Поворот маски
+Mask Scale	Масштаб маски
+Center of Sphere	Центр сферы
+Split	Разделение
+Horizontal Scale	Масштаб по горизонтали
+Vertical Scale	Масштаб по вертикали
+Tile Size	Размер плитки
+Cut Tiles	Обрезать плитки
+Uniform Scale	Пропорционально
+Scale Height	Масштаб высоты
+Scale Width	Масштаб ширины
+Use Composition's Shutter Angle	Угол затвора композиции
+Turbulent	Турбулентное
+Bulge	Вздутие
+Twist	Скручивание
+Vertical Displacement	Смещение по вертикали
+Horizontal Displacement	Смещение по горизонтали
+Cycle Evolution	Зациклить развитие
+Cycle (in Revolutions)	Цикл (в оборотах)
+Pin All	Закрепить всё
+Pin Horizontal	Закрепить по горизонтали
+Pin Vertical	Закрепить по вертикали
+Pin Left	Закрепить слева
+Pin Top	Закрепить сверху
+Pin Right	Закрепить справа
+Pin Bottom	Закрепить снизу
+Pin All Locked	Закрепить всё (жёстко)
+Pin Horizontal Locked	Закрепить по горизонтали (жёстко)
+Pin Vertical Locked	Закрепить по вертикали (жёстко)
+Pin Left Locked	Закрепить слева (жёстко)
+Pin Top Locked	Закрепить сверху (жёстко)
+Pin Right Locked	Закрепить справа (жёстко)
+Pin Bottom Locked	Закрепить снизу (жёстко)
+Antialiasing for Best Quality	Сглаживание (лучшее качество)
+Static	Неподвижно
+Distort	Искажение
+Warp Style	Стиль деформации
+Arc	Дуга
+Arc Lower	Нижняя дуга
+Arc Upper	Верхняя дуга
+Arch	Арка
+Shell Lower	Ракушка вниз
+Shell Upper	Ракушка вверх
+Flag	Флаг
+Fish	Рыба
+Rise	Подъём
+Fisheye	Рыбий глаз
+Inflate	Надуть
+Squeeze	Сжать
+Warp Axis	Ось деформации
+Horizontal Distortion	Искажение по горизонтали
+Vertical Distortion	Искажение по вертикали
+Result	Результат
+Smooth Motion	Плавное движение
+No Motion	Без движения
+Position, Scale, Rotation	Положение, масштаб, поворот
+Subspace Warp	Деформация подпространства
+Preserve Scale	Сохранять масштаб
+Framing	Кадрирование
+Stabilize Only	Только стабилизация
+Stabilize, Crop	Стабилизация, обрезка
+Stabilize, Crop, Auto-scale	Стабилизация, обрезка, авто-масштаб
+Stabilize, Synthesize Edges	Стабилизация, синтез краёв
+Maximum Scale	Наибольший масштаб
+Action-safe Margin	Безопасная зона
+Additional Scale	Дополнительный масштаб
+Fast Analysis	Быстрый анализ
+Rolling Shutter Ripple	Рябь скользящего затвора
+Automatic Reduction	Автоматически
+Enhanced Reduction	Усиленно
+Crop Less <-> Smooth More	Меньше обрезки <-> больше плавности
+Synthesis Input Range (seconds)	Диапазон синтеза (с)
+Synthesis Edge Feather	Растушёвка синтеза краёв
+Objective	Цель
+Target Layer	Целевой слой
+Hide Warning Banner	Скрыть предупреждение
+Show Track Points	Показать точки слежения
+Track Point Size	Размер точек слежения
+Auto-delete Points Across Time	Удалять точки на всём времени
+Analysis	Анализ
+Sawtooth	Пила
+Smooth Noise	Плавный шум
+All Edges	Все края
+Left Edge	Левый край
+Top Edge	Верхний край
+Right Edge	Правый край
+Bottom Edge	Нижний край
+Horizontal Edges	Горизонтальные края
+Vertical Edges	Вертикальные края
+Item 1	Пункт 1
+Item 2	Пункт 2
+Item 3	Пункт 3
+Point 1	Точка 1
+Color 1	Цвет 1
+Point 2	Точка 2
+Color 2	Цвет 2
+Point 3	Точка 3
+Color 3	Цвет 3
+Point 4	Точка 4
+Color 4	Цвет 4
+Jitter	Дрожание
+Lightning Type	Тип молнии
+Origin	Начало
+Conductivity State	Проводимость
+Core Radius	Радиус ядра
+Core Opacity	Непрозрачность ядра
+Core Color	Цвет ядра
+Glow Opacity	Непрозрачность свечения
+Glow Color	Цвет свечения
+Forking	Ветвление
+Decay Main Core	Затухание основного ядра
+Alpha Obstacle	Альфа как препятствие
+Use Polar Path	Полярный контур
+Start Frequency	Начальная частота
+End Frequency	Конечная частота
+Frequency bands	Полосы частот
+Blend Overlapping Colors	Смешивать цвета при наложении
+Hue Interpolation	Переход тона
+Dynamic Hue Phase	Подвижный тон
+Color Symmetry	Симметрия цвета
+Digital	Цифровой
+Analog lines	Аналоговые линии
+Analog dots	Аналоговые точки
+Side Options	Стороны
+Side A	Сторона A
+Side B	Сторона B
+Side A & B	Стороны A и B
+Duration Averaging	Усреднять по времени
+Displayed Samples	Показано отсчётов
+Random Seed (Analog)	Начальное число (аналог)
+Starting Point	Начальная точка
+Ending Point	Конечная точка
+Length	Длина
+Starting Thickness	Толщина в начале
+Ending Thickness	Толщина в конце
+3D Perspective	3D-перспектива
+Cell Pattern	Узор ячеек
+Bubbles	Пузыри
+Crystals	Кристаллы
+Plates	Пластины
+Pillow	Подушка
+Disperse	Рассеяние
+Enable Tiling	Включить плитку
+Cells Horizontal	Ячеек по горизонтали
+Cells Vertical	Ячеек по вертикали
+Corner Point	Угловая точка
+Width Slider	Ползунок ширины
+Width & Height Sliders	Ползунки ширины и высоты
+Edge	Край
+Edge Radius	Радиус края
+Feather Outer Edge	Растушевать внешний край
+Feather Inner Edge	Растушевать внутренний край
+Invert Circle	Инвертировать круг
+Sample Point	Точка пробы
+Sample Radius	Радиус пробы
+Average Pixel Colors	Усреднять цвета
+Maintain Original Alpha	Сохранять исходную альфу
+Set Choice	Набор
+Equation	Уравнение
+X Offset	Сдвиг X
+Y Offset	Сдвиг Y
+Transparency	Прозрачность
+Palette	Палитра
+Lightness Gradient	Градиент яркости
+Hue Wheel	Цветовой круг
+Black And White	Чёрно-белый
+Solid Color	Сплошной цвет
+Edge Highlight	Подсветка края
+Start of Ramp	Начало градиента
+End of Ramp	Конец градиента
+Linear Ramp	Линейный градиент
+Radial Ramp	Радиальный градиент
+Invert Grid	Инвертировать сетку
+Flare Center	Центр блика
+Flare Brightness	Яркость блика
+Lens Type	Тип объектива
+Spike Rotation	Поворот лучей
+Spike Length	Длина лучей
+Flare Color	Цвет блика
+Spike Color	Цвет лучей
+Warp Softness	Мягкость деформации
+Round	Круглый
+Allow Brightening	Разрешить осветление
+Sweep Intensity	Яркость луча
+Edge Intensity	Яркость края
+Light Reception	Приём света
+Fill Point	Точка заливки
+Fill Selector	Выбор заливки
+Color & Alpha	Цвет и альфа
+Alpha Channel	Альфа-канал
+View Threshold	Показать порог
+Antialias	Сглаживание
+Feather Softness	Мягкость растушёвки
+Spread Radius	Радиус расширения
+Invert Fill	Инвертировать заливку
+Behind	Позади
+Ray Length	Длина лучей
+Burst	Вспышка
+Fade	Затухание
+Halo Alpha	Альфа ореола
+Render Quality	Качество просчёта
+Polygon	Многоугольник
+Mask	Маска
+Sides	Стороны
+Curve Size	Размер кривой
+Curvyness	Кривизна
+Star	Звезда
+Star Depth	Глубина звезды
+Source Center	Центр источника
+Value Channel	Канал значения
+Value Threshold	Порог значения
+Pre-Blur	Предварительное размытие
+Contour	Контур
+Frequency	Частота
+Expansion	Расширение
+Velocity	Скорость
+Profile	Профиль
+Fade-in Time	Время появления
+Fade-out Time	Время исчезновения
+Scribble	Штриховка
+Single Mask	Одна маска
+Fill Type	Тип заливки
+Inside	Внутри
+Centered Edge	Край по центру
+Inside Edge	Внутренний край
+Outside Edge	Внешний край
+Edge Width	Ширина края
+End Cap	Концы линий
+Butt	Обычные
+Projecting	Выступающие
+Join	Соединение
+Miter	Острые
+Bevel	Скошенные
+Curviness	Кривизна
+Curviness Variation	Разброс кривизны
+Spacing Variation	Разброс интервала
+Path Overlap	Выход за контур
+Path Overlap Variation	Разброс выхода за контур
+Start/End Apply To	Начало и конец — для
+All Strokes	Все штрихи
+Each Stroke	Каждый штрих
+Fill Paths Sequentially	Заливать контуры по очереди
+Wiggle Type	Тип покачивания
+On Original Image	На исходном изображении
+On Transparent	На прозрачном
+Reveal Original Image	Показать исходное изображение
+Stroke Sequentially	Обводить по очереди
+Mask/Path	Маска или контур
+Image Contours: Input Layer	Контуры изображения: входной слой
+Image Contours: Invert Input	Контуры изображения: инвертировать вход
+Image Contours: If Layer Sizes Differ	Контуры изображения: если размеры слоёв разные
+Image Contours: Channel	Контуры изображения: канал
+Image Contours: Threshold	Контуры изображения: порог
+Image Contours: Pre-Blur	Контуры изображения: предварительное размытие
+Image Contours: Tolerance	Контуры изображения: допуск
+Image Contours: Render	Контуры изображения: просчёт
+All Contours	Все контуры
+Selected Contour	Выбранный контур
+Image Contours: Selected Contour	Контуры изображения: выбранный контур
+Image Contours: Shorter Contours Have	Контуры изображения: У коротких контуров
+Mask/Path: Path	Маска или контур: контур
+Segments: Segments	Сегменты: сегменты
+Segments: Length	Сегменты: длина
+Segments: Segment Distribution	Сегменты: распределение сегментов
+Segments: Rotation	Сегменты: поворот
+Segments: Random Phase	Сегменты: случайная фаза
+Segments: Random Seed	Сегменты: начальное число
+Rendering: Blend Mode	Вид: режим наложения
+Transparent	Прозрачный
+Over	Поверх
+Under	Под
+Rendering: Color	Вид: цвет
+Rendering: Width	Вид: ширина
+Rendering: Hardness	Вид: жёсткость
+Rendering: Start Opacity	Вид: непрозрачность в начале
+Rendering: Mid-point Opacity	Вид: непрозрачность в середине
+Rendering: Mid-point Position	Вид: положение середины
+Rendering: End Opacity	Вид: непрозрачность в конце
+Overlaps	Наложения
+Shadowing	Затенение
+Texture	Текстура
+Brush Opacity	Непрозрачность кисти
+Stroke Length (secs)	Длина штриха (с)
+Brush Spacing (secs)	Интервал кисти (с)
+Paint Time Properties	Свойства времени краски
+Brush Time Properties	Свойства времени кисти
+Hardness	Жёсткость
+Frame Layout	Раскладка кадра
+Horizontal Field of View	Поле зрения по горизонтали
+Vertical Field of View	Поле зрения по вертикали
+Center Tilt	Наклон центра
+Center Pan	Поворот центра
+Enable Point 1	Включить точку 1
+Enable Point 2	Включить точку 2
+Enable Point 3	Включить точку 3
+Enable Point 4	Включить точку 4
+Enable Point 5	Включить точку 5
+Point 5	Точка 5
+Color 5	Цвет 5
+Gradient Power	Сила градиента
+Gradient Blend	Смешивание градиента
+Enable Point 6	Включить точку 6
+Point 6	Точка 6
+Color 6	Цвет 6
+Enable Point 7	Включить точку 7
+Point 7	Точка 7
+Color 7	Цвет 7
+Enable Point 8	Включить точку 8
+Point 8	Точка 8
+Color 8	Цвет 8
+Source Projection	Исходная проекция
+Target Projection	Целевая проекция
+Output Frame Width	Ширина кадра на выходе
+Tilt (X Axis)	Наклон (ось X)
+Pan (Y Axis)	Поворот (ось Y)
+Roll (Z Axis)	Крен (ось Z)
+Invert Rotation	Обратный поворот
+Noise Level	Уровень шума
+Red Offset	Красный: смещение
+Green Offset	Зелёный: смещение
+Blue Offset	Синий: смещение
+Scale X	Масштаб X
+Scale Y	Масштаб Y
+Scale Z	Масштаб Z
+Translate X	Сдвиг X
+Translate Y	Сдвиг Y
+Translate Z	Сдвиг Z
+Noise Strength	Сила шума
+Noise Quantity	Количество шума
+Noise Scale	Масштаб шума
+Noise Evolution	Развитие шума
+Color Noise	Цветной шум
+Luma Threshold	Порог яркости
+Glow Brightness	Яркость свечения
+Glow Saturation	Насыщенность свечения
+Use Tint Color	Использовать оттенок
+Horizontal FOV	Поле зрения по горизонтали
+Desaturate	Обесцветить
+Spill Range	Диапазон цветного ореола
+Spill Color Correction	Коррекция цвета ореола
+Luma Correction	Коррекция яркости
+Source Only	Только источник
+Difference Layer	Слой разницы
+Blur Before Difference	Размыть перед сравнением
+Mask 9	Маска 9
+Mask 10	Маска 10
+Foreground 1	Передний план 1
+Foreground 2	Передний план 2
+Foreground 3	Передний план 3
+Foreground 4	Передний план 4
+Foreground 5	Передний план 5
+Foreground 6	Передний план 6
+Foreground 7	Передний план 7
+Foreground 8	Передний план 8
+Foreground 9	Передний план 9
+Foreground 10	Передний план 10
+Background 1	Фон 1
+Background 2	Фон 2
+Background 3	Фон 3
+Background 4	Фон 4
+Background 5	Фон 5
+Background 6	Фон 6
+Background 7	Фон 7
+Background 8	Фон 8
+Background 9	Фон 9
+Background 10	Фон 10
+Brush Radius	Радиус кисти
+Edge Threshold	Порог края
+Invert Extraction	Инвертировать выделение
+Blend with Original	Смешать с исходным
+Removal Style	Способ удаления
+Frame Offset	Сдвиг кадра
+Slope	Наклон
+Source Alpha	Исходная альфа
+Screen Matte	Каше экрана
+Inside Mask	Внутренняя маска
+Outside Mask	Внешняя маска
+Combined Matte	Общее каше
+Status	Состояние
+Intermediate Result	Промежуточный результат
+Final Result	Итоговый результат
+Unpremultiply Result	Убрать умножение на альфу
+Despill Bias	Подавление ореола
+Alpha Bias	Смещение альфы
+Lock Biases Together	Связать смещения
+Clip Rollback	Возврат обрезки
+Screen Despot Black	Убрать чёрные точки
+Screen Despot White	Убрать белые точки
+Replace Method	Способ замены
+Replace Colour	Цвет замены
+Inside Mask Softness	Мягкость внутренней маски
+Outside Mask Softness	Мягкость внешней маски
+Enable Colour Correction	Включить цветокоррекцию
+Colour Suppression	Подавление цвета
+Suppression Balance	Баланс подавления
+Suppression Amount	Сила подавления
+Colour Balance Hue	Тон цветового баланса
+Colour Balance Saturation	Насыщенность цветового баланса
+Enable Edge Colour Correction	Цветокоррекция края
+Edge Hardness	Жёсткость края
+Edge Grow	Расширение края
+Repeat	Повтор
+Reflect	Отражение
+Edge Colour Alpha	Альфа цвета края
+Black Level	Уровень чёрного
+White Level	Уровень белого
+Remove Color Matting	Удалить цветную подложку
+Clip HDR Results	Обрезать HDR в результате
+Geometric Softness 1	Геометрическая мягкость 1
+Choke 1	Сжатие 1
+Gray Level Softness 1	Мягкость серого 1
+Geometric Softness 2	Геометрическая мягкость 2
+Choke 2	Сжатие 2
+Gray Level Softness 2	Мягкость серого 2
+Object Point	Точка объекта
+Use Box	Использовать рамку
+Box Top Left	Рамка: слева сверху
+Box Bottom Right	Рамка: справа снизу
+Track Object	Следить за объектом
+Reference Frame	Опорный кадр
+Frames Before	Кадров до
+Frames After	Кадров после
+Shift Edge	Сдвинуть край
+Frozen	Заморожено
+Use Motion Blur	Размытие в движении
+Motion Blur Samples	Проб размытия движения
+Higher Quality	Выше качество
+Decontaminate Edge Colors	Очистить цвет края
+Decontamination Amount	Сила очистки
+Extend Where Smoothed	Расширять при сглаживании
+Increase Decontamination Radius	Увеличить радиус очистки
+View Decontamination Map	Показать карту очистки
+Calculate Edge Details	Учитывать детали края
+View Edge Region	Показать область края
+Chatter Reduction	Уменьшить дрожание
+Search Radius	Радиус поиска
+Motion Threshold	Порог движения
+Motion Damping	Гашение движения
+View Search Region	Показать область поиска
+Show Object	Показать объект
+Samples	Пробы
+Strokes	Мазки
+Tracked	Отслежено
+Choke Matte	Сжать каше
+Blend mode	Режим наложения
+Shape colour	Цвет фигуры
+Shape data	Данные фигуры
+Show Box	Показать рамку
+Box Color	Цвет рамки
+Red Intensity	Красный: интенсивность
+Green Intensity	Зелёный: интенсивность
+Blue Intensity	Синий: интенсивность
+Red Size	Красный: размер
+Green Size	Зелёный: размер
+Blue Size	Синий: размер
+Monochromatic	Монохромный
+Tint Amount	Сила оттенка
+Red Balance	Красный: баланс
+Green Balance	Зелёный: баланс
+Blue Balance	Синий: баланс
+Film	Плёнка
+Red Shadows	Красный: тени
+Red Midtones	Красный: средние тона
+Red Highlights	Красный: света
+Green Shadows	Зелёный: тени
+Green Midtones	Зелёный: средние тона
+Green Highlights	Зелёный: света
+Blue Shadows	Синий: тени
+Blue Midtones	Синий: средние тона
+Blue Highlights	Синий: света
+Animate Smoothly	Плавная анимация
+Blur Matte	Размыть каше
+Match Color Using	Подбирать цвет по
+Invert Match	Инвертировать подбор
+If Mask Size Differs	Если размер маски другой
+Dynamic	Динамическое
+Block	Блоки
+Uniform Scaling	Пропорционально
+Perspective Offset	Сдвиг перспективы
+Alpha Add	Альфа: сложение
+Source Frame	Исходный кадр
+Number of Samples	Число проб
+Manual	Вручную
+Amount of Noise	Количество шума
+Use Color Noise	Цветной шум
+Original Alpha	Исходная альфа
+Edges	Края
+Cycle Noise	Зациклить шум
+Cycle	Цикл
+Uniform	Равномерный
+Grain	Зерно
+Grain Size	Размер зерна
+Noise Animation Speed	Скорость анимации шума
+Noise Reduction	Шумоподавление
+Passes	Проходы
+Red Noise Reduction	Красный: шумоподавление
+Green Noise Reduction	Зелёный: шумоподавление
+Blue Noise Reduction	Синий: шумоподавление
+Chroma Suppression	Подавление цветности
+Clean Solid Areas	Чистить ровные области
+Enabled	Включено
+Motion Sensitivity	Чувствительность к движению
+Swivel	Поворот
+Tilt	Наклон
+Distance to Image	Расстояние до изображения
+Specular Highlight	Блик
+Draw Preview Wireframe	Показать каркас
+Alignment	Выравнивание
+Segments	Сегменты
+Detail Level	Уровень деталей
+Detail Amplitude	Амплитуда деталей
+Branching	Ветвление
+Rebranching	Повторное ветвление
+Branch Angle	Угол ветви
+Branch Seg. Length	Длина сегмента ветви
+Branch Segments	Сегменты ветви
+Branch Width	Ширина ветви
+Stability	Устойчивость
+Fixed Endpoint	Закреплённый конец
+Width Variation	Разброс ширины
+Core Width	Ширина ядра
+Pull Force	Сила притяжения
+Pull Direction	Направление притяжения
+Rerun At Each Frame	Пересчитывать каждый кадр
+Key Out Brighter	Убрать более светлое
+Key Out Darker	Убрать более тёмное
+Key Out Similar	Убрать похожее
+Key Out Dissimilar	Убрать непохожее
+Shape Type	Тип фигуры
+Custom Path	Свой контур
+Kerning	Кернинг
+Character Rotation	Поворот символов
+Character Shear	Наклон символов
+Horizontal Shear	Наклон по горизонтали
+Force	Сила
+Left Margin	Левое поле
+Right Margin	Правое поле
+Baseline Shift	Смещение от базовой линии
+Visible Characters	Видимые символы
+Fade Time	Время затухания
+Baseline Jitter Max	Дрожание базовой линии
+Kerning Jitter Max	Дрожание кернинга
+Rotation Jitter Max	Дрожание поворота
+Scale Jitter Max	Дрожание масштаба
+Paint on Transparent	Рисовать на прозрачном
+Shot Type	Тип съёмки
+Horizontal Angle of View	Угол обзора по горизонтали
+Render Track Points	Показывать точки слежения
+Target Size	Размер цели
+Solve Method	Метод расчёта
+Auto Detect	Автоматически
+Typical	Обычный
+Tripod Pan	Поворот на штативе
+Method Used	Использованный метод
+Average Error	Средняя ошибка
+Solve Lens Distortion	Учитывать дисторсию
+Undistort Footage	Убрать дисторсию
+Tracks	Треки
+Solve	Расчёт
+Camera Layer	Слой камеры
+Left View	Левый вид
+Right View	Правый вид
+Vertical Alignment	Выравнивание по вертикали
+Pixels	Пиксели
+Swap Left-Right	Поменять левый и правый
+Balance	Баланс
+Position Z	Положение Z
+Rotation Order	Порядок поворота
+Outside	Снаружи
+Environment	Окружение
+Mapping	Наложение карты
+Horizontal Pan	Поворот по горизонтали
+Light Source	Источник света
+Projection Distance	Расстояние проекции
+Regular	Обычный
+Color Influence	Влияние цвета
+Reflective	Отражающий
+Reflection Map	Карта отражений
+Internal Shadows	Внутренние тени
+Ball Size	Размер шаров
+Coloring	Окраска
+Shading	Тонирование
+Scatter Motion	Разлёт
+Diamond	Ромб
+Twist Angle	Угол скручивания
+X Axis	Ось X
+Y Axis	Ось Y
+Rotation Axis	Ось поворота
+Z Axis	Ось Z
+Bubble Amount	Количество пузырей
+Bubble Speed	Скорость пузырей
+Bubble Size	Размер пузырей
+Gradient Layer 1	Слой градиента 1
+Gradient Layer 2	Слой градиента 2
+Transformation Order	Порядок преобразований
+Intensity 1	Интенсивность 1
+Red 1	Красный 1
+Green 1	Зелёный 1
+Blue 1	Синий 1
+Alpha 1	Альфа 1
+Intensity 2	Интенсивность 2
+Red 2	Красный 2
+Green 2	Зелёный 2
+Blue 2	Синий 2
+Alpha 2	Альфа 2
+Multiplier	Множитель
+Camera System	Система камеры
+X, Y Position	Положение X, Y
+Z Position	Положение Z
+Focal Length	Фокусное расстояние
+Transform Order	Порядок преобразований
+Upper Left Corner	Левый верхний угол
+Upper Right Corner	Правый верхний угол
+Lower Left Corner	Левый нижний угол
+Lower Right Corner	Правый нижний угол
+Auto Focal Length	Авто-фокусное расстояние
+Distant Source	Удалённый источник
+Point Source	Точечный источник
+Light Depth	Глубина света
+Ambient Light	Рассеянный свет
+Diffuse Reflection	Диффузное отражение
+Specular Reflection	Зеркальное отражение
+Highlight Sharpness	Резкость бликов
+Repeat Mode	Режим повтора
+Once	Один раз
+Tiled	Плитка
+Reflected	Отражённый
+If Layer Size Differs	Если размер слоя другой
+Water Surface	Поверхность воды
+Water Depth	Глубина воды
+Refractive Index	Показатель преломления
+Surface Color	Цвет поверхности
+Surface Opacity	Непрозрачность поверхности
+Caustics Strength	Сила каустики
+Sky	Небо
+Rendered	Готовый вид
+Production Rate	Скорость создания
+Size Variance	Разброс размера
+Lifespan	Время жизни
+Initial Speed	Начальная скорость
+Initial Direction	Начальное направление
+Wind Speed	Скорость ветра
+Wind Direction	Направление ветра
+Viscosity	Вязкость
+Stickiness	Липкость
+Fixed	Постоянный
+Background	Фон
+Simulation Quality	Качество симуляции
+Resistance	Сопротивление
+Particle Type	Тип частиц
+Shaded Sphere	Затенённая сфера
+Faded Sphere	Тающая сфера
+Bubble	Пузырь
+Cube	Куб
+Birth Size	Размер при рождении
+Death Size	Размер при исчезновении
+Size Variation	Разброс размера
+Opacity Map	Карта непрозрачности
+Fade In and Out	Появление и исчезновение
+Constant	Постоянный
+Fade In	Появление
+Fade Out	Исчезновение
+Max Opacity	Наибольшая непрозрачность
+Color Map	Карта цвета
+Birth Color	Цвет при рождении
+Death Color	Цвет при исчезновении
+Position X	Положение X
+Position Y	Положение Y
+Particle Visibility	Видимость частиц
+Bounce	Отскок
+Stick	Прилипание
+Gravity X	Гравитация X
+Gravity Y	Гравитация Y
+Gravity Z	Гравитация Z
+Texture Layer	Слой текстуры
+Color At Birth	Цвет при рождении
+Color At 25%	Цвет на 25%
+Color At 50%	Цвет на 50%
+Color At 75%	Цвет на 75%
+Color At Death	Цвет при исчезновении
+FOV	Поле зрения
+Light X	Свет X
+Light Y	Свет Y
+Light Z	Свет Z
+Particles Per Second	Частиц в секунду
+Direction Random Spread	Разброс направления
+Velocity Random Spread	Разброс скорости
+Particle Radius	Радиус частиц
+Particles Across	Частиц по ширине
+Particles Down	Частиц по высоте
+Explode Layer	Взорвать слой
+Characters	Символы
+Use Layer	Слой
+Time Offset	Сдвиг времени
+Force Radius	Радиус силы
+Force Center	Центр силы
+Object	Объект
+Start Time (sec)	Начало (с)
+Drops	Капли
+Influence %	Влияние %
+Pattern	Узор
+Bricks	Кирпичи
+Glass	Стекло
+Hexagons	Шестиугольники
+Squares	Квадраты
+Triangles	Треугольники
+Repetitions	Повторы
+Rotation Speed	Скорость поворота
+Tumble Axis	Ось вращения
+Free	Свободно
+Randomness	Случайность
+Mass Variance	Разброс массы
+Gravity Direction	Направление гравитации
+Gravity Inclination	Наклон гравитации
+Shatter Threshold	Порог разрушения
+Invert Gradient	Инвертировать градиент
+Front Mode	Режим лицевой стороны
+Side Mode	Режим боковой стороны
+Back Mode	Режим оборота
+Front Layer	Слой лицевой стороны
+Side Layer	Слой боковой стороны
+Flakes	Хлопья
+Weight	Вес
+Map Strength	Сила карты
+Map Layer	Слой карты
+Map Property	Свойство карты
+Add Noise	Добавить шум
+Ripple Height	Высота ряби
+Horizontal Rotation	Поворот по горизонтали
+Vertical Rotation	Поворот по вертикали
+Damping	Затухание
+Reflect Edges	Отражать от краёв
+Pre-roll (seconds)	Предпросчёт (с)
+Ground	Дно
+Steepness	Крутизна
+Wave Strength	Сила волны
+Scans	Проходы
+Stroke Angle	Угол мазка
+Stroke Length	Длина мазка
+Stroke Density	Плотность мазков
+Stroke Randomness	Случайность мазков
+Paint Surface	Поверхность
+Detail Radius	Радиус деталей
+Detail Threshold	Порог деталей
+Shading Steps	Ступени тона
+Shading Smoothness	Плавность тона
+Edge Enhancement	Усиление краёв
+Edge Black Level	Уровень чёрного края
+Edge Contrast	Контраст края
+Expand Right	Расширить вправо
+Expand Left	Расширить влево
+Expand Down	Расширить вниз
+Expand Up	Расширить вверх
+Tiling	Плитка
+Blend Borders	Смешать границы
+Burn	Прожиг
+Bump Map	Карта рельефа
+Mirrored	Зеркально
+Rotated	С поворотом
+Smearing	Размазывание
+Mirroring	Зеркально
+Flower	Цветок
+Wheel	Колесо
+Floating Center	Плавающий центр
+Horizontal Blocks	Блоков по горизонтали
+Vertical Blocks	Блоков по вертикали
+Sharp Colors	Чёткие цвета
+Tile Center	Центр плитки
+Tile Width	Ширина плитки
+Tile Height	Высота плитки
+Output Width	Ширина на выходе
+Output Height	Высота на выходе
+Mirror Edges	Зеркальные края
+Horizontal Phase Shift	Сдвиг фазы по горизонтали
+Bump Layer	Слой рельефа
+Ambient Light Color	Цвет рассеянного света
+Red Threshold	Красный: порог
+Green Threshold	Зелёный: порог
+Blue Threshold	Синий: порог
+Invert Red Channel	Инвертировать: красный
+Invert Green Channel	Инвертировать: зелёный
+Invert Blue Channel	Инвертировать: синий
+Edge Type	Тип края
+Roughen	Шероховатый
+Roughen Color	Шероховатый цветной
+Cut	Вырез
+Spiky	Шипы
+Rusty	Ржавый
+Rusty Color	Ржавый цветной
+Photocopy	Ксерокопия
+Photocopy Color	Ксерокопия цветная
+Edge Color	Цвет края
+Edge Sharpness	Резкость края
+Fractal Influence	Влияние фрактала
+Stretch Width or Height	Растянуть ширину или высоту
+Scatter Amount	Сила рассеяния
+Both	Оба
+Scatter Randomness	Случайность рассеяния
+Strobe Color	Цвет вспышки
+Strobe Duration (secs)	Длительность вспышки (с)
+Strobe Period (secs)	Период вспышки (с)
+Random Strobe Probability	Вероятность вспышки
+Strobe	Вспышка
+Operates On Color Only	Только цвет
+Makes Layer Transparent	Делает слой прозрачным
+Strobe Operator	Режим вспышки
+Texture Contrast	Контраст текстуры
+Texture Placement	Размещение текстуры
+Tile Texture	Текстура плиткой
+Center Texture	Текстура по центру
+Stretch Texture to Fit	Растянуть текстуру
+Angle of View	Угол обзора
+Number	Число
+Number [Leading Zeros]	Число с нулями впереди
+Timecode [30]	Тайм-код [30]
+Timecode [25]	Тайм-код [25]
+Timecode [24]	Тайм-код [24]
+Numerical Date	Дата цифрами
+Short Date	Короткая дата
+Long Date	Полная дата
+Hexadecimal	Шестнадцатеричное
+Random Values	Случайные значения
+Value/Offset/Random Max	Значение, сдвиг или предел
+Decimal Places	Знаков после запятой
+Current Time/Date	Текущие время и дата
+Proportional Spacing	Пропорциональный интервал
+Display Format	Вид отображения
+Time Source	Источник времени
+Time Units	Единицы времени
+Starting Frame	Начальный кадр
+Text Position	Положение текста
+Text Size	Размер текста
+Text Color	Цвет текста
+Composite on Original	Наложить на исходное
+Echo Time (seconds)	Интервал эха (с)
+Number Of Echoes	Число повторов
+Starting Intensity	Начальная сила
+Echo Operator	Режим эха
+Composite In Back	Наложить сзади
+Composite In Front	Наложить спереди
+Shutter Control	Затвор
+Shutter Samples	Пробы затвора
+Vector Detail	Точность векторов
+Forward Steps	Шагов вперёд
+Backward Steps	Шагов назад
+Motion Blur Levels	Уровни размытия движения
+Override Shutter Angle	Свой угол затвора
+Target	Цель
+Time Offset (sec)	Сдвиг времени (с)
+Absolute Difference	Абсолютная разница
+Original	Исходный
+Alpha Difference	Альфа: разница
+Time Displacement Layer	Слой сдвига времени
+Max Displacement Time (sec)	Предел сдвига времени (с)
+Time Resolution (fps)	Точность времени (к/с)
+Stretch Map To Fit	Растянуть карту
+Whole Frames	Целые кадры
+Frame Mix	Смешивание кадров
+Adjust Time By	Менять время по
+Filtering	Фильтрация
+Error Threshold	Порог ошибки
+Block Size	Размер блока
+Enable Motion Blur	Размытие в движении
+Matte Layer	Слой каше
+Matte Channel	Канал каше
+Warp Layer	Деформируемый слой
+Foreground Only	Только передний план
+Background Only	Только фон
+Left Crop	Обрезка слева
+Right Crop	Обрезка справа
+Bottom Crop	Обрезка снизу
+Top Crop	Обрезка сверху
+Block Width	Ширина блока
+Block Height	Высота блока
+Soft Edges (Best Quality)	Мягкие края (лучшее качество)
+Transition Width	Ширина перехода
+Card Scale	Масштаб карточек
+Flip Axis	Ось поворота
+Random	Случайно
+Positive	Вперёд
+Negative	Назад
+Flip Order	Порядок поворота
+Left to Right	Слева направо
+Right to Left	Справа налево
+Top to Bottom	Сверху вниз
+Bottom to Top	Снизу вверх
+Top Left to Bottom Right	Слева сверху вправо вниз
+Top Right to Bottom Left	Справа сверху влево вниз
+Bottom Left to Top Right	Слева снизу вправо вверх
+Bottom Right to Top Left	Справа снизу влево вверх
+Gradient	Градиент
+Timing Randomness	Случайность времени
+X Jitter Amount	Дрожание X: сила
+Y Jitter Amount	Дрожание Y: сила
+Y Jitter Speed	Дрожание Y: скорость
+Z Jitter Amount	Дрожание Z: сила
+Z Jitter Speed	Дрожание Z: скорость
+X Rot Jitter Amount	Дрожание поворота X: сила
+Y Rot Jitter Amount	Дрожание поворота Y: сила
+Y Rot Jitter Speed	Дрожание поворота Y: скорость
+Z Rot Jitter Amount	Дрожание поворота Z: сила
+Z Rot Jitter Speed	Дрожание поворота Z: скорость
+Transition Softness	Мягкость перехода
+Gradient Placement	Размещение градиента
+Tile Gradient	Градиент плиткой
+Center Gradient	Градиент по центру
+Stretch Gradient to Fit	Растянуть градиент
+Tiles	Плитки
+Doors	Двери
+Radial	Радиальный
+Rectangular	Прямоугольный
+Iris Center	Центр диафрагмы
+Iris Points	Вершин диафрагмы
+Use Inner Radius	Внутренний радиус
+Wipe Angle	Угол вытеснения
+Border Softness	Мягкость границы
+Auto Softness	Авто-мягкость
+Inverse Gradient	Инвертировать градиент
+Start Angle	Начальный угол
+Wipe Center	Центр вытеснения
+Wipe	Вытеснение
+Clockwise	По часовой стрелке
+Counterclockwise	Против часовой стрелки
+Waves	Волны
+Backside	Обратная сторона
+Axis	Ось
+Warp Amount	Сила деформации
+Warp Direction	Направление деформации
+Blend Span	Ширина смешивания
+Conversion Type	Тип преобразования
+Highlight Rolloff	Спад светов
+Input Profile	Входной профиль
+Linearize Input Profile	Линейный входной профиль
+Output Profile	Выходной профиль
+Linearize Output Profile	Линейный выходной профиль
+Intent	Способ преобразования
+Perceptual	Перцепционный
+Relative Colorimetric	Относительный колориметрический
+Absolute Colorimetric	Абсолютный колориметрический
+Use Black Point Compensation	Компенсация точки чёрного
+Highlight Color	Цвет бликов

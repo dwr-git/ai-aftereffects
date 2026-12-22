@@ -264,6 +264,12 @@ fn install_hooks(app: &mut EffectcraftApp) {
         if !std::path::Path::new(name).extension().is_some_and(|e| e.eq_ignore_ascii_case("ecproj") || e.eq_ignore_ascii_case("ecprojx")) {
             return Some(files::path_for(name));
         }
+        // Имя проекта спрашивает страница, в своём окне, и сохраняет его в «Мои проекты» командой file.saveAs.
+        // Копия (« copy», .ecprojx) — отдельный файл: для неё имя спрашивает браузер.
+        let copy = name.contains(" copy.") || name.to_ascii_lowercase().ends_with(".ecprojx");
+        if !copy && api::page_takes_saves() && api::notify("ask-name", &json!({"name": name})).is_ok() {
+            return None;
+        }
         let window = web_sys::window()?;
         let typed = window.prompt_with_message_and_default("Сохранить проект как:", name).ok().flatten();
         let typed = crate::store::typed_save_name(name, typed)?;

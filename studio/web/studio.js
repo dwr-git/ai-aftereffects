@@ -1545,6 +1545,7 @@
     function start() {
       VC().takesSaves = true;
       window.addEventListener('aiaftereffects:save', (e) => onSave(e.detail || {}));
+      window.addEventListener('aiaftereffects:ask-name', () => save(true));
       window.addEventListener('aiaftereffects:dirty', (e) => { dirty = !!(e.detail && e.detail.dirty); if (!$('files').hidden) updateFoot(); });
       $('filesBtn').onclick = () => show(true);
       $('filesClose').onclick = () => show(false);

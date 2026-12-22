@@ -162,6 +162,8 @@ for _f, _old, _new, _n in (
     ('panels/effect_controls/rows.rs', 'Align2::LEFT_CENTER, &prop.name, Tokens::ui(12.0), t.text);', 'Align2::LEFT_CENTER, crate::i18n::tr(&prop.name), Tokens::ui(12.0), t.text);', 1),
     ('panels/effect_controls/rows.rs', 'Align2::LEFT_CENTER, &prop.name, Tokens::ui(12.0), t.text_dim);', 'Align2::LEFT_CENTER, crate::i18n::tr(&prop.name), Tokens::ui(12.0), t.text_dim);', 1),
     ('panels/effect_controls/rows.rs', 'Align2::LEFT_CENTER, &sg.name, Tokens::ui(12.0), t.text);', 'Align2::LEFT_CENTER, crate::i18n::tr(&sg.name), Tokens::ui(12.0), t.text);', 1),
+    ('panels/effect_controls/rows.rs', '    if let ParamUi::Popup { options } = &prop.ui {\n        let widest', '    if let ParamUi::Popup { options } = &prop.ui {\n        let options: &Vec<String> = &options.iter().map(|o| crate::i18n::tr(o).to_string()).collect();\n        let widest', 1),
+    ('panels/effect_controls/panel.rs', 'crate::i18n::tr("About...")', '"Инфо"', 1),
     ('panels/project.rs', '"type" => it.type_name().to_string(),', '"type" => crate::i18n::tr(it.type_name()).to_string(),', 1),
     ('panels/properties.rs', 'Align2::LEFT_CENTER, title, Tokens::semibold(12.0), t.text);', 'Align2::LEFT_CENTER, crate::i18n::tr(title), Tokens::semibold(12.0), t.text);', 1),
     ('panels/properties.rs', 'Align2::LEFT_CENTER, label, Tokens::ui(12.0), t.text);', 'Align2::LEFT_CENTER, crate::i18n::tr(label), Tokens::ui(12.0), t.text);', 1),
