@@ -587,7 +587,10 @@
     menu.innerHTML = '<div class="st-menu-title">Шагов подряд в «Сделай»</div>'
       + STEP_CHOICES.map((n) => `<button role="menuitemradio" aria-checked="${n === cur}" data-steps="${n}">${n ? n : 'Без ограничений'}</button>`).join('')
       + '<hr><label class="st-menu-check"><input type="checkbox" data-k="agentConfirm"' + (askBeforeRisky() ? ' checked' : '') + '><span>Спрашивать перед удалением, закрытием и сбросом</span></label>'
-      + '<label class="st-menu-check"><input type="checkbox" data-k="agentLook"' + (store.get('agentLook', true) ? ' checked' : '') + '><span>Смотреть на результат после каждой серии шагов (если включён «глаз»)</span></label>';
+      + '<label class="st-menu-check"><input type="checkbox" data-k="agentLook"' + (store.get('agentLook', true) ? ' checked' : '') + '><span>Смотреть на результат после каждой серии шагов (если включён «глаз»)</span></label>'
+      + (typeof window.queryLocalFonts === 'function' ? '<button class="st-mini" data-fonts>Подключить шрифты моего компьютера</button>' : '');
+    const fontsBtn = menu.querySelector('[data-fonts]');
+    if (fontsBtn) fontsBtn.onclick = () => WebFonts.local();
     menu.querySelectorAll('[data-steps]').forEach((b) => { b.onclick = () => { store.set('agentSteps', Number(b.dataset.steps)); renderAgentMenu(); }; });
     menu.querySelectorAll('input[data-k]').forEach((c) => { c.onchange = () => store.set(c.dataset.k, c.checked); });
   }
@@ -1561,36 +1564,64 @@
     return { start, show, save, stem, current: () => server, forget: () => { server = null; }, isServer: (p) => known.has(baseName(p)) };
   })();
 
+  // >>> webfonts-kit 1 >>> (общий для программ, где шрифты передаёт страница: правится в work/kit/webfonts.js)
   // ------------------------------------------------------------------ шрифты
-  // Метрически совместимые открытые шрифты (fonts/manifest.json: Liberation вместо Times New Roman, Arial
-  // и Courier New, Carlito вместо Calibri, Caladea вместо Cambria) и шрифты организации с сервера
-  // (api/files.php?action=fonts): титры из проектов, набранных этими шрифтами, выглядят как задумано.
-  const Fonts = (() => {
-    let loaded = 0;
-    async function add(name, url) {
-      const r = await fetch(url, { credentials: 'same-origin' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const res = await VC().addFont(name, new Uint8Array(await r.arrayBuffer()));
-      if (res && res.faces) loaded += res.faces;
+  // В браузере нет системных шрифтов. Страница передаёт редактору: шрифты организации с сервера, открытые шрифты сборки
+  // (двойники Calibri, Arial, Times New Roman…), а после разрешения — шрифты этого компьютера.
+  const WebFonts = (() => {
+    const add = async (name, bytes) => { try { const v = VC(); const n = v && v.addFont ? await v.addFont(name, bytes) : 0; return n ? [name] : []; } catch (e) { console.warn('шрифт ' + name, e); return []; } };
+    const get = async (url) => { const r = await fetch(url, { credentials: 'same-origin' }); if (!r.ok) throw new Error('HTTP ' + r.status); return new Uint8Array(await r.arrayBuffer()); };
+    // Файлы скачиваются вместе, а передаются сразу все: редактор пересобирает шрифты один раз, без мигания.
+    async function pack(list) {
+      const got = await Promise.all(list.map(([name, url]) => get(url).then((b) => [name, b], (e) => { console.warn('шрифт ' + name, e); return null; })));
+      const out = [];
+      for (const [name, b] of got.filter(Boolean)) out.push(...await add(name, b));
+      return out;
     }
     async function start() {
-      // Сначала шрифты организации (настоящие гарнитуры), потом открытые двойники.
+      const loaded = [];
       try {
         const j = await (await fetch(CFG.files + '?action=fonts', { credentials: 'same-origin', cache: 'no-store' })).json();
-        for (const f of (j && j.ok && j.fonts) || []) {
-          await add(f.name, CFG.files + '?action=font&name=' + encodeURIComponent(f.name)).catch((e) => console.warn('AI Анимация: шрифт ' + f.name, e));
-        }
-      } catch { /* нет входа или сервера — только двойники */ }
+        loaded.push(...await pack(((j && j.ok && j.fonts) || []).map((f) => [f.name, CFG.files + '?action=font&name=' + encodeURIComponent(f.name)])));
+      } catch { /* нет входа или сервера — только шрифты сборки */ }
       try {
-        const m = await (await fetch(CFG.fonts, { cache: 'no-cache' })).json();
-        for (const f of (m && m.fonts) || []) {
-          await add(f.file, 'fonts/' + encodeURIComponent(f.file)).catch((e) => console.warn('AI Анимация: шрифт ' + f.file, e));
-        }
+        const m = await (await fetch('fonts/manifest.json', { cache: 'no-cache' })).json();
+        loaded.push(...await pack(((m && m.fonts) || []).map((f) => [f.file, 'fonts/' + encodeURIComponent(f.file)])));
       } catch { /* сборка без шрифтов */ }
+      try {
+        if (typeof window.queryLocalFonts === 'function' && (await navigator.permissions.query({ name: 'local-fonts' })).state === 'granted') await local(true);
+      } catch { /* браузер без доступа к шрифтам */ }
       return loaded;
     }
-    return { start, faces: () => loaded };
+    // Шрифты компьютера: сначала привычные для документов, потом остальные — пока хватает памяти.
+    const FIRST = /^(arial|calibri|cambria|candara|century|consolas|constantia|corbel|courier|franklin|garamond|georgia|gost|isocpeur|isocteur|segoe ui|tahoma|times|trebuchet|verdana|aptos|bahnschrift|book antiqua|bookman|palatino|impact|comic sans|roboto|pt |open sans|montserrat|helvetica|futura|din)/i;
+    const SKIP = /emoji|symbol|mdl2|fluent|wingdings|webdings|marlett|assets|hololens|noto sans cjk|yu gothic|ms gothic|simsun|mingliu|malgun|meiryo|jhenghei|yahei|nirmala|leelawadee|gadugi|ebrima|myanmar|sylfaen/i;
+    const MAX_BYTES = 160 << 20;
+    async function local(quiet) {
+      if (typeof window.queryLocalFonts !== 'function') { toast('Этот браузер не показывает сайтам шрифты компьютера. Откройте в Chrome, Edge или Яндекс Браузере.', true); return []; }
+      let faces = [];
+      try { faces = await window.queryLocalFonts(); } catch (e) { if (!quiet) toast('Браузер не дал доступ к шрифтам: ' + (e.message || e), true); return []; }
+      const good = faces.filter((f) => !SKIP.test(f.family));
+      const order = [...good.filter((f) => FIRST.test(f.family)), ...good.filter((f) => !FIRST.test(f.family))];
+      if (!order.length) { if (!quiet) toast('Разрешите сайту доступ к шрифтам (значок слева от адреса) и нажмите ещё раз.', true); return []; }
+      if (!quiet) toast('Загружаю шрифты компьютера…');
+      const families = new Set(); let total = 0; const batch = [];
+      for (const f of order) {
+        if (total > MAX_BYTES) break;
+        try {
+          const blob = await f.blob();
+          if (!blob.size || blob.size > (24 << 20)) continue;
+          total += blob.size;
+          batch.push([f.postscriptName + '.ttf', new Uint8Array(await blob.arrayBuffer()), f.family]);
+        } catch { /* файл не прочитался — берём следующий */ }
+      }
+      for (const [name, bytes, family] of batch) { await add('pc-' + name, bytes); families.add(family); }
+      if (!quiet) toast(`Подключено шрифтов: ${families.size}. Они есть в списке «Шрифт».`);
+      return [...families];
+    }
+    return { start, local };
   })();
+  // <<< webfonts-kit <<<
 
   // ------------------------------------------------------------------ быстрые задачи
   async function activeComp() {
@@ -2066,8 +2097,9 @@
     $('theme').setAttribute('aria-expanded', String(show));
   }
   async function setTheme(themeId) {
+    store.set('theme', themeId);
     applyPanelTheme(themeId);
-    if (PC.ready()) await PC.call('ui.set', { theme: themeId }).catch(() => {});
+    if (PC.ready()) await PC.call('ui.set', { theme: themeId === 'brand' ? 'dark' : themeId }).catch(() => {});
   }
   // Тема, которая сейчас в редакторе, как бы её ни выбрали (Настройки › Внешний вид, список в панели);
   // заголовок вкладки — имя проекта.
@@ -2079,7 +2111,7 @@
           const id = ui && ui.ui && ui.ui.theme;
           if (typeof id === 'string') {
             const b = id.toLowerCase();
-            applyPanelTheme(b === 'brand' ? 'brand' : b === 'light' ? 'light' : 'dark');
+            applyPanelTheme(b === 'light' ? 'light' : store.get('theme', 'brand') === 'brand' ? 'brand' : 'dark');
           }
         } catch { /* не важно */ }
       }
@@ -2161,14 +2193,14 @@
     Files.start();
     // Тему редактор хранит в своих настройках (в этом браузере): панель берёт её у редактора.
     // Шрифты — до того, как пользователь откроет проект.
-    const fonts = Fonts.start();
+    const fonts = WebFonts.start();
     await sleep(300);
     root.classList.add('ready');
     if (store.get('open', CFG.openOnStart)) setOpen(true);
     commands().catch(() => {});
     watchTheme();
     Gallery.start();
-    fonts.then((n) => { if (n) console.info('AI Анимация: шрифтов загружено', n); });
+    fonts.then((n) => { if (n.length) console.info('AI Анимация: шрифтов загружено', n.length); });
   }
 
   // >>> feedback-kit 2 >>> (общий для всех программ: правится в ai-word/studio/build/feedback-kit, ставится apply.py)

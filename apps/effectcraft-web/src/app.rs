@@ -142,8 +142,8 @@ impl eframe::App for WebApp {
     }
 
     /// The browser host's logic tick: run queued UI actions, tick the shared app, poll API replies, flush Render
-    /// Queue downloads, persist the session snapshot when enabled, publish GPU/frame-worker/disk-cache info and close
-    /// the IME pass.
+    /// Queue downloads, persist the session snapshot when enabled, publish GPU/frame-worker/disk-cache info, close
+    /// the IME pass and run the root window's close path.
     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
         let actions = ACTIONS.with(|a| std::mem::take(&mut *a.borrow_mut()));
         for f in actions {
@@ -153,6 +153,9 @@ impl eframe::App for WebApp {
         // AI Анимация: the page shows whether the project has unsaved changes.
         api::dirty(self.app.session.is_dirty());
         TEXT_FOCUS.with(|f| f.set(ctx.text_edit_focused()));
+        // Undo/Redo (or a sibling edit) may need the prior accepted revision of a path whose
+        // reload replaced it before the edit committed; swap it back before anything renders.
+        files::reconcile_accepted(&self.app.session.project);
         // eframe on the web ignores `ViewportCommand::Title`: the tab title follows the open document here.
         if self.app.window_title() != self.document_title {
             self.document_title = self.app.window_title().to_owned();
@@ -178,10 +181,13 @@ impl eframe::App for WebApp {
         diskcache::configure(d.disk_cache_enabled, d.disk_cache_max_gb, storage::quota());
         api::set_info("diskCache", diskcache::stats());
         self.app.finish_ime_logic(ctx);
+        self.app.close_path(ctx);
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         self.app.ui(ui, frame);
+        // Render parts to download or retry, over the app.
+        files::downloads_window(ui.ctx());
     }
 }
 
@@ -208,7 +214,11 @@ fn query_value(name: &str) -> Option<String> {
 /// Queue export to downloads, settings in browser storage, renders and analyses in workers.
 pub fn session() -> Session {
     let pool = Arc::new(effectcraft_media::MediaPool::new());
+    files::note_pool(&pool);
     persist::register_media(&pool);
+    // Picture-clock revisions kept beside indexed replacements come back with the media,
+    // so a restored picture-clock edit is not stranded on bytes it cannot play.
+    files::restore_priors();
     Session {
         services: Arc::new(files::WebServices),
         footage: pool.clone(),
@@ -216,7 +226,7 @@ pub fn session() -> Session {
         expr: Some(Arc::new(effectcraft_expr::Expressions)),
         expr_check: Some(effectcraft_expr::check_syntax),
         script: Some(effectcraft_host::script::runner),
-        exporter: Some(Arc::new(effectcraft_host::FileExporter { sink: Some(files::export_sink()) })),
+        exporter: Some(Arc::new(worker::WebExporter)),
         config: Some(Arc::new(persist::config())),
         offload: (!query_flag("noworkers")).then(|| {
             // Job workers render on a WebGPU device of their own (`?nogpuworkers`: their CPU).
@@ -317,6 +327,7 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
             canvas,
             eframe::WebOptions::default(),
             Box::new(move |cc| {
+                effectcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
                 EffectcraftApp::install_ime_reset_hooks(&cc.egui_ctx);
                 CTX.with(|c| *c.borrow_mut() = Some(cc.egui_ctx.clone()));
                 // The page owns this shared presentation device; worker devices retain their
@@ -355,6 +366,11 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
                 api::set_info("restored", json!(restored));
                 // The ScriptUI panels open on the last visit open again.
                 let _ = session.execute("window.restoreScriptPanels", json!({}));
+                // Before the first tick can reload anything: which paths the restored
+                // project plays on the picture clock (the importer refuses indexed-only
+                // installs that would strand them), and the kept revision they need.
+                files::note_picture_paths(&session.project);
+                files::reconcile_accepted(&session.project);
                 let mut app = EffectcraftApp::new(session);
                 app.set_gpu_failure_bridge(gpu_failures);
                 app.ui.start_screen = home;
@@ -369,7 +385,9 @@ pub async fn start(canvas_id: String) -> Result<(), JsValue> {
                 if n > 0 {
                     app.frames.set_remote(Some(Arc::new(frames::WebFrames::start(n, !query_flag("nogpuworkers")))));
                 }
-                app.frames.set_virtual_id(Arc::new(|path| files::STORE.file_identity(path)));
+                // Disk-cache entries name the accepted source the workers decoded, not a
+                // deferred replacement in the table.
+                app.frames.set_virtual_id(Arc::new(files::source_identity));
                 let (tx, rx) = std::sync::mpsc::channel();
                 api::set_sender(tx);
                 app = app.with_control(rx);
