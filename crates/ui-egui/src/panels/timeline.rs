@@ -3308,11 +3308,7 @@ fn layer_parent_cell(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw, rc
         },
     );
     let pr_rect = Rect::from_min_size(pos2(cw.parent + 20.0, cy - 9.0), vec2(94.0, 18.0));
-    let plabel = layer
-        .parent
-        .and_then(|p| comp.layer(p))
-        .map(|l| format!("{}. {}", comp.index_of(l.id).unwrap_or(0), l.name))
-        .unwrap_or_else(|| crate::i18n::tr("None").into());
+    let plabel = layer.parent.and_then(|p| comp.layer(p)).map(|l| format!("{}. {}", comp.index_of(l.id).unwrap_or(0), l.name)).unwrap_or_else(|| "None".into());
     let presp = widgets::dropdown(ui, pr_rect, &plabel, &t, egui::Id::unique(("parent", layer.id.0)));
     app.auto.add(&format!("timeline.layer.{}.parent", layer.id.0), pr_rect, "Parent");
     let pop = egui::Id::unique(("par-pop", layer.id.0));
@@ -3320,7 +3316,7 @@ fn layer_parent_cell(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw, rc
         widgets::open_popup(ui, pop);
     }
     let mut cands: Vec<&Layer> = vec![];
-    let mut popts = vec![crate::i18n::tr("None").to_string(), "-".to_string()];
+    let mut popts = vec!["None".to_string(), "-".to_string()];
     if widgets::popup_is_open(ui, pop) {
         for (i, l) in comp.layers.iter().enumerate().filter(|(_, l)| l.id != layer.id) {
             popts.push(format!("{}. {}", i + 1, l.name));
@@ -3703,7 +3699,7 @@ fn group_name(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw, rc: &RowC
             ctx.data_mut(|d| d.insert_temp(group_rename_id(), (layer.id.0, *uid, buf)));
         }
     } else {
-        lp.text(pos2(indent + 10.0, cy), Align2::LEFT_CENTER, crate::i18n::tr(shown), Tokens::ui(12.0), t.text);
+        lp.text(pos2(indent + 10.0, cy), Align2::LEFT_CENTER, shown, Tokens::ui(12.0), t.text);
     }
 }
 
@@ -4178,7 +4174,6 @@ fn prop_name(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw, rc: &RowCt
     // 3D layers show Rotation as "Z Rotation" next to X/Y Rotation.
     let is_tr_rot = layer.transform().and_then(|t| t.get("rotation")).is_some_and(|r| r.uid == prop.uid);
     let base = if is_tr_rot && prop.name == "Rotation" && layer.is_3d() { "Z Rotation".to_string() } else { prop.name.clone() };
-    let base = crate::i18n::tr(&base).to_string();
     let pname = if prop.has_expression() { format!("{base}  =") } else { base };
     lp.text(pos2(name_x, cy), Align2::LEFT_CENTER, &pname, Tokens::ui(12.0), if prop.has_expression() { t.expr_text } else { t.text });
     let name_rect = Rect::from_min_max(pos2(name_x, r.min.y), pos2(cw.switches - 2.0, r.max.y));
@@ -5345,7 +5340,7 @@ fn shape_add_popup(
     if resp.clicked() {
         widgets::open_popup(ui, pop);
     }
-    let opts: Vec<String> = SHAPE_ADD_ITEMS.iter().map(|(k, l)| if *k == "-" { "-".to_string() } else { crate::i18n::tr(l).to_string() }).collect();
+    let opts: Vec<String> = SHAPE_ADD_ITEMS.iter().map(|(k, l)| if *k == "-" { "-".to_string() } else { l.to_string() }).collect();
     if let Some(i) = widgets::popup_menu(ui, pop, br.left_bottom(), &opts, None)
         && let Some((kind, _)) = SHAPE_ADD_ITEMS.get(i).filter(|(k, _)| *k != "-")
     {
