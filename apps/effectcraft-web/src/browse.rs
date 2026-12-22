@@ -143,7 +143,7 @@ impl Browser for WebBrowser {
     }
 
     fn places(&self) -> Vec<(String, String)> {
-        let mut v = vec![("Browser Storage".to_string(), STORAGE.to_string())];
+        let mut v = vec![("Хранилище браузера".to_string(), STORAGE.to_string())];
         v.extend(state().open.iter().map(|n| (n.clone(), format!("{FOLDERS}/{n}"))));
         v
     }
@@ -210,12 +210,12 @@ impl Browser for WebBrowser {
     fn actions(&self) -> Vec<(String, String)> {
         let mut v = vec![];
         if can_pick_folder() {
-            v.push(("openFolder".to_string(), "Open Folder…".to_string()));
+            v.push(("openFolder".to_string(), "Открыть папку…".to_string()));
         }
-        v.push(("addFiles".into(), "Add Files…".into()));
-        v.push(("uploadFolder".into(), "Upload Folder…".into()));
+        v.push(("addFiles".into(), "Добавить файлы…".into()));
+        v.push(("uploadFolder".into(), "Загрузить папку…".into()));
         for n in &state().disconnected {
-            v.push((format!("reconnect:{n}"), format!("Reconnect {n}")));
+            v.push((format!("reconnect:{n}"), format!("Подключить снова: {n}")));
         }
         v
     }

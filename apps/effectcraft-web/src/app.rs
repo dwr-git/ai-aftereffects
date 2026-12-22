@@ -284,7 +284,7 @@ fn install_hooks(app: &mut EffectcraftApp) {
     // chip by text asks the page for its AI menu.
     app.hooks.go_home = Some(Box::new(go_home));
     app.hooks.ai_assist = Some(Box::new(api::ai_menu));
-    app.hooks.audio_devices = Some(Box::new(|| vec!["Browser default output".into()]));
+    app.hooks.audio_devices = Some(Box::new(|| vec!["Звук браузера по умолчанию".into()]));
 }
 
 /// Entry point (called by the page's bootstrap script once the wasm module is instantiated).

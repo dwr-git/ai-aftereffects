@@ -3401,3 +3401,17 @@ Relative Colorimetric	Относительный колориметрическ�
 Absolute Colorimetric	Абсолютный колориметрический
 Use Black Point Compensation	Компенсация точки чёрного
 Highlight Color	Цвет бликов
+Preview saved in this tab only. Pending downloads would exceed 512 MiB.	Просмотр сохранён только в этой вкладке: загрузки заняли бы больше 512 МБ.
+Pending downloads would exceed 512 MiB. Download or dismiss earlier parts in Render Downloads, or shorten the render.	Готовые файлы заняли бы больше 512 МБ. Скачайте или уберите прежние в окне «Готовые ролики» либо сократите ролик.
+Your render is ready. Choose each of the {} parts in Render Downloads.	Просчёт готов. Скачайте части ({}) в окне «Готовые ролики».
+Download failed. Retry in Render Downloads. {}	Не скачалось. Повторите в окне «Готовые ролики». {}
+Render Downloads	Готовые ролики
+Download each part before leaving this page. Pending files use {}.	Файл отправлен в загрузки браузера. Если его там нет, скачайте ещё раз, пока страница открыта. Занято: {}.
+Render {} · {}	Ролик {} · {}
+Dismiss	Убрать
+Forget this render’s remaining parts	Убрать этот ролик из списка
+Sent to browser · {}	Скачано · {}
+Retry {}	Скачать ещё раз: {}
+Download {}	Скачать: {}
+{} files · {}	Файлов: {} · {}
+Download failed. {}	Не скачалось. {}

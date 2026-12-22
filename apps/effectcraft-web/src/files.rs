@@ -863,7 +863,7 @@ fn offer_part(id: u64, part: usize, automatic: bool) {
 }
 
 fn mib(bytes: usize) -> String {
-    format!("{:.1} MiB", bytes as f64 / f64::from(1u32 << 20))
+    format!("{:.1} МБ", bytes as f64 / f64::from(1u32 << 20))
 }
 
 /// Renders still to download: each part with Download or Retry, and Dismiss per render. Shown
@@ -882,7 +882,8 @@ pub fn downloads_window(ctx: &egui::Context) {
         // Retained, not pending: an offered-only window must not claim 0.0 MiB.
         let retained = d.retained_bytes();
         let title = tr("Render Downloads");
-        egui::Window::new(title).id(egui::Id::unique("render_downloads")).show(ctx, |ui| {
+        let corner = ctx.content_rect().right_bottom() - egui::vec2(20.0, 60.0);
+        egui::Window::new(title).id(egui::Id::unique("render_downloads")).default_width(320.0).pivot(egui::Align2::RIGHT_BOTTOM).default_pos(corner).show(ctx, |ui| {
             ui.label(tr_args("Download each part before leaving this page. Pending files use {}.", &[&mib(retained)]));
             egui::ScrollArea::vertical().vertical_scroll_bar_label(title).max_height(280.0).show(ui, |ui| {
                 for batch in d.batches() {
