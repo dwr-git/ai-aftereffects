@@ -15,6 +15,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 # Точечные правки исходного проекта: русский интерфейс, наши знак и название, ссылки, переводы.
 python3 "$ROOT/studio/build/prepare.py"
+python3 "$ROOT/studio/build/wasm_threads.py"
 "$ROOT/packaging/web/package.sh" "$@"
 
 # The site packaging/web/package.sh assembled (ai-aftereffects-web-<version>/ under web-package).

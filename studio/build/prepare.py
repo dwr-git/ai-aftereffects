@@ -85,9 +85,7 @@ edit(G + 'home/demo.rs', '"Built with EffectCraft"', '"Сделано в AI Ан
 edit(G + 'home/demo.rs', '"EFFECTCRAFT"', '"МОУШН"', 'демо: заголовок', 2)
 edit(G + 'home/demo.rs', '"MOTION GRAPHICS  ·  VISUAL EFFECTS  ·  PURE RUST"', '"АНИМАЦИЯ  ·  ЭФФЕКТЫ  ·  КОМПОЗИТИНГ"', 'демо: строка')
 
-# 3a. Просчёт H.264 в браузере: без потоков (иначе кодировщик не запускается: «cannot build the 1-thread pool»).
-edit('Cargo.toml', '"vp9-encode", "av1", "threads"] }', '"vp9-encode", "av1"] }', 'просчёт видео в браузере (1)')
-edit('crates/media/Cargo.toml', '"apv-decode", "threads"] }', '"apv-decode"] }', 'просчёт видео в браузере (2)')
+# 3a. Заголовок вкладки: имя проекта, без пути. (Просчёт H.264 в браузере чинит studio/build/wasm_threads.py.)
 edit(U + 'panels/unsaved.rs', '    let doc = app.session.path.clone().unwrap_or_else(|| project_name(app));\n', '    let doc = project_name(app);\n', 'имя проекта в заголовке')
 
 # 4. Меню «Справка»: только то, что работает без интернета.
