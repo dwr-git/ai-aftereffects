@@ -32,6 +32,11 @@ if not fixed:
     sys.exit('wasm_threads.py: кодировщик H.264 изменился — проверьте просчёт MP4 в браузере и studio/build/wasm_threads.py.')
 # Готовая сборка кодировщика из кэша могла быть сделана до правки: пусть соберётся заново.
 target = pathlib.Path(os.environ.get('CARGO_TARGET_DIR') or ROOT / 'target')
-for d in target.glob('wasm32-unknown-unknown/*/.fingerprint/craft-video-*'):
-    shutil.rmtree(d, ignore_errors=True)
+stale = [d for d in target.glob('wasm32-unknown-unknown/**/*') if d.name.startswith(('craft-video', 'craft_video', 'libcraft_video'))]
+for d in stale:
+    if d.is_dir():
+        shutil.rmtree(d, ignore_errors=True)
+    else:
+        d.unlink(missing_ok=True)
+print(f'wasm_threads.py: убрано из кэша сборки: {len(stale)}')
 print(f'wasm_threads.py: кодировщик H.264 без потоков в браузере ({fixed})')
