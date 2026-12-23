@@ -322,6 +322,7 @@ edit(U + 'framework.rs', '        let root = RootEnv::new().mode(mode).scale(Sca
         }
 """, 'фирменная тема: корень')
 edit('apps/effectcraft-web/src/app.rs', '        self.app.raw_input_hook(ctx, raw_input);\n', '        if effectcraft_ui_egui::dwr_theme::set(' + PAGE_BRAND + ') {\n            self.app.brand_changed(ctx);\n        }\n        self.app.raw_input_hook(ctx, raw_input);\n', 'фирменная тема: со страницы')
+edit(U + 'theme.rs', '    v.widgets.open.weak_bg_fill = t.hover;\n', '    v.widgets.open.weak_bg_fill = t.hover;\n    crate::dwr_theme::visuals(&mut v);\n', 'фирменная тема: заголовки окон')
 
 print('prepare.py:', NAME)
 for d in done:
