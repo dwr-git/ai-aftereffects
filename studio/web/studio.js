@@ -350,6 +350,7 @@
     <div class="st-veil" aria-hidden="true"></div>
     <div class="st-drop" aria-hidden="true"><span>Отпустите, чтобы открыть в редакторе</span></div>
     <aside class="st-panel" aria-label="Помощник">
+      <button type="button" class="st-home" data-ref="homeBtn" title="Выйти из программы ко всем приложениям"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Все приложения</button>
       <header class="st-head">
         <div class="st-logo st-brain st-raised-sm" aria-hidden="true">${BRAIN}</div>
         <div class="st-title"><b>Помощник</b><small data-ref="sub">Загрузка редактора…</small></div>
@@ -424,6 +425,7 @@
       </div>
     </div>`;
   const $ = (name) => root.querySelector(`[data-ref="${name}"]`);
+  $('homeBtn').onclick = () => { location.href = CFG.homeUrl; };
   const log = $('log');
   const input = $('input');
 
@@ -979,7 +981,8 @@
   function turnFailed(e) {
     typing(false);
     if (e.noVision) setEye(false);
-    msg('err', esc(e.message || String(e)));
+    const [text, more] = String(e.message || e).split('\n\nПодробности: ');
+    msg('err', esc(text) + (more ? `<details><summary>Подробности для разработчика</summary><div>${esc(more)}</div></details>` : ''));
   }
   function turnDone() {
     typing(false);
@@ -1245,19 +1248,102 @@
   }
   const bytesText = (bytes) => { try { return new TextDecoder().decode(bytes.length > 64 * 1048576 ? bytes.subarray(0, 64 * 1048576) : bytes); } catch { return ''; } };
 
-  // Окно с одним полем: имя файла.
-  function askName(title, value, note) {
+  // ------------------------------------------------------------------ сохранение на этот компьютер
+  // Chrome и Edge дают выбрать папку и потом писать в тот же файл; остальные браузеры скачивают файл в «Загрузки».
+  const Disk = (() => {
+    const files = new Map(); // документ → файл на диске, выбранный человеком
+    const key = (n) => String(n || '').split(/[\\/]/).pop().replace(/\.[a-z0-9]{2,12}$/i, '').trim().toLowerCase();
+    function download(name, bytes) {
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+    async function write(h, bytes) { const w = await h.createWritable(); await w.write(bytes); await w.close(); }
+    return {
+      knows: (n) => files.has(key(n)),
+      forget: (n) => files.delete(key(n)),
+      // Спрашивает папку и имя. Возвращает имя файла или null, если человек передумал.
+      async saveAs(name, bytes) {
+        if (typeof window.showSaveFilePicker === 'function') {
+          let h = null;
+          try { h = await window.showSaveFilePicker({ suggestedName: name }); } catch (e) {
+            if (e && e.name === 'AbortError') return null;
+            h = null; // браузер не дал выбрать папку — скачиваем
+          }
+          if (h) {
+            await write(h, bytes);
+            files.set(key(h.name), h);
+            files.set(key(name), h); // в окне браузера имя могли поменять, а вкладка редактора помнит прежнее
+            toast(`Сохранено на компьютер: «${h.name}». Ctrl+S теперь сохраняет в этот же файл.`);
+            return h.name;
+          }
+        }
+        download(name, bytes);
+        toast(`Файл «${name}» скачан. Он в папке загрузок браузера.`);
+        return name;
+      },
+      // Повторное сохранение в тот же файл.
+      async save(name, bytes, quiet) {
+        const h = files.get(key(name));
+        await write(h, bytes);
+        if (!quiet) toast(`Сохранено на компьютер: «${h.name}»`);
+        return h.name;
+      },
+    };
+  })();
+
+  // Окно с одним полем: имя файла. Возвращает имя или null (Отмена). С where = true окно ещё спрашивает,
+  // куда сохранить: имя — «Мои файлы» на сервере, { disk: имя } — этот компьютер.
+  const PLACE_KEY = 'studio-save-place';
+  const PLACE_ICONS = {
+    disk: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+    server: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.3A3.9 3.9 0 0 1 17.5 18z"/></svg>',
+  };
+  function askName(title, value, note, where) {
     return new Promise((resolve) => {
       const box = $('ask');
-      $('askTitle').textContent = title;
-      $('askNote').textContent = note || '';
+      const form = box.querySelector('form');
       const field = $('askInput');
+      const ok = $('askOk');
+      let places = form.querySelector('.st-places');
+      if (!places) {
+        places = document.createElement('div');
+        places.className = 'st-places';
+        places.innerHTML = `
+          <button type="button" data-place="disk">${PLACE_ICONS.disk}<span><b>На компьютер</b><small>${typeof window.showSaveFilePicker === 'function' ? 'папку выберете сами' : 'в папку загрузок'}</small></span></button>
+          <button type="button" data-place="server">${PLACE_ICONS.server}<span><b>В «Мои проекты»</b><small>на сервере, видны с любого устройства</small></span></button>`;
+        form.querySelector('.st-row').before(places);
+      }
+      const alt = form.querySelector('[data-ref="askAlt"]');
+      if (alt) alt.hidden = true;
+      $('askTitle').textContent = title;
+      $('askNote').textContent = where ? '' : (note || '');
+      places.hidden = !where;
+      ok.hidden = !!where;
+      field.hidden = where === 'place';
+      let last = 'disk';
+      try { last = localStorage.getItem(PLACE_KEY) || last; } catch { /* память браузера закрыта */ }
+      for (const b of places.children) b.classList.toggle('primary', b.dataset.place === last);
       field.value = value || '';
       box.hidden = false;
-      setTimeout(() => { field.focus(); const dot = field.value.lastIndexOf('.'); field.setSelectionRange(0, dot > 0 ? dot : field.value.length); }, 30);
-      const done = (v) => { box.hidden = true; backToEditor(); form.onsubmit = null; $('askCancel').onclick = null; box.onkeydown = null; resolve(v); };
-      const form = box.querySelector('form');
-      form.onsubmit = (e) => { e.preventDefault(); done(field.value.trim() || null); };
+      // Выделено имя без расширения: его обычно и меняют.
+      setTimeout(() => { if (where === 'place') { (places.querySelector('.primary') || places.firstElementChild).focus(); return; } field.focus(); const dot = field.value.lastIndexOf('.'); field.setSelectionRange(0, dot > 0 ? dot : field.value.length); }, 30);
+      const done = (v) => { box.hidden = true; backToEditor(); form.onsubmit = null; places.onclick = null; $('askCancel').onclick = null; box.onkeydown = null; resolve(v); };
+      const pick = (place) => {
+        const name = field.value.trim();
+        if (!name) { field.focus(); return; }
+        if (!where) { done(name); return; }
+        try { localStorage.setItem(PLACE_KEY, place); } catch { /* не запомнится */ }
+        done(place === 'disk' ? { disk: name } : name);
+      };
+      form.onsubmit = (e) => { e.preventDefault(); pick(last); };
+      places.onclick = (e) => { const b = e.target.closest('[data-place]'); if (b) pick(b.dataset.place); };
       $('askCancel').onclick = () => done(null);
       box.onkeydown = (e) => { if (e.key === 'Escape') { e.preventDefault(); done(null); } };
     });
@@ -1442,12 +1528,23 @@
       return n;
     }
     // Сохранение из редактора (Ctrl+S, Файл › Сохранить, «Сохранить как»): проект приходит сюда.
+    let diskNext = false; // человек выбрал «На компьютер»: следующий файл от редактора — туда
     async function onSave(detail) {
       const quiet = quietNext;
       quietNext = false;
       const bytes = detail.bytes;
       let name = baseName(detail.path || detail.name) || 'Без названия.ecproj';
       if (!SAVED_EXT.test(name)) name = nativeName(name);
+      if (diskNext || Disk.knows(name)) {
+        const first = diskNext;
+        diskNext = false;
+        try {
+          if (!first) await Disk.save(name, bytes, quiet);
+          else if (!(await Disk.saveAs(name, bytes))) { dirty = true; return; }
+          Recovery.clear();
+          return;
+        } catch (e) { Disk.forget(name); console.warn('Файл на диске', e); }
+      }
       try {
         saving = true;
         if (!known.has(name)) {
@@ -1475,9 +1572,12 @@
         const path = await projectPath();
         if (path && !saveAs) { await PC.exec('file.save'); return; }
         const suggest = nativeName(baseName(path) || 'Ролик');
-        let name = await askName(saveAs ? 'Сохранить как' : 'Сохранить на сервере', suggest, 'Проект появится в «Моих проектах».');
+        let name = await askName('Сохранить как', suggest, '', true);
         if (!name) return;
-        name = nativeName(name.trim());
+        const local = !!name.disk;
+        name = nativeName((local ? name.disk : name).trim());
+        if (local) { diskNext = true; await PC.exec('file.saveAs', { path: '/' + name }); return; }
+        Disk.forget(name);
         if (!list.length) await refresh().catch(() => {});
         if (list.some((f) => f.name === name) && name !== server && !window.confirm(`Проект «${name}» уже есть. Заменить его?`)) return;
         known.add(name);
